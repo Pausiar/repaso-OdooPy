@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resúmenes - Repaso Odoo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🐍 Repaso Odoo</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="resumen.html" class="active">Resúmenes</a></li>
+            <li><a href="ejercicios.html">Ejercicios</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>📚 Resúmenes Teóricos</h1>
+            <p class="subtitle">Conceptos clave para el examen práctico</p>
+        </header>
+
+        <nav class="summary-nav">
+            <ul>
+                <li><a href="#modelos">Modelos</a></li>
+                <li><a href="#campos-relacionales">Campos Relacionales</a></li>
+                <li><a href="#computados">Métodos Computados</a></li>
+                <li><a href="#constraints">Constraints</a></li>
+                <li><a href="#vistas">Vistas XML</a></li>
+                <li><a href="#seguridad">Seguridad</a></li>
+                <li><a href="#manifest">Manifest</a></li>
+            </ul>
+        </nav>
+
+        <!-- MODELOS BÁSICOS -->
+        <section id="modelos" class="summary-section">
+            <h2>🏗️ Modelos en Odoo</h2>
+            
+            <h3>Estructura básica de un modelo</h3>
+            <p>Un modelo en Odoo representa una tabla en la base de datos. Siempre hereda de <code>models.Model</code>.</p>
+            
+            <div class="code-example">
+<pre><code><span class="keyword">from</span> odoo <span class="keyword">import</span> models, fields, api
+
+<span class="keyword">class</span> <span class="class-name">MiModelo</span>(models.Model):
+    <span class="comment"># Nombre técnico del modelo (nombre de la tabla)</span>
+    _name = <span class="string">'mi.modelo'</span>
+    <span class="comment"># Descripción que aparece en la interfaz</span>
+    _description = <span class="string">'Mi Modelo de Ejemplo'</span>
+    
+    <span class="comment"># Campos del modelo</span>
+    name = fields.Char(<span class="string">'Nombre'</span>, required=<span class="keyword">True</span>)
+    active = fields.Boolean(<span class="string">'Activo'</span>, default=<span class="keyword">True</span>)
+</code></pre>
+            </div>
+
+            <h3>Tipos de campos básicos</h3>
+            <table class="syntax-table">
+                <tr>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo</th>
+                </tr>
+                <tr>
+                    <td><code>Char</code></td>
+                    <td>Texto corto</td>
+                    <td><code>fields.Char('Nombre', required=True)</code></td>
+                </tr>
+                <tr>
+                    <td><code>Text</code></td>
+                    <td>Texto largo</td>
+                    <td><code>fields.Text('Descripción')</code></td>
+                </tr>
+                <tr>
+                    <td><code>Integer</code></td>
+                    <td>Número entero</td>
+                    <td><code>fields.Integer('Cantidad')</code></td>
+                </tr>
+                <tr>
+                    <td><code>Float</code></td>
+                    <td>Número decimal</td>
+                    <td><code>fields.Float('Precio')</code></td>
+                </tr>
+                <tr>
+                    <td><code>Boolean</code></td>
+                    <td>Verdadero/Falso</td>
+                    <td><code>fields.Boolean('Activo', default=True)</code></td>
+                </tr>
+                <tr>
+                    <td><code>Date</code></td>
+                    <td>Fecha</td>
+                    <td><code>fields.Date('Fecha')</code></td>
+                </tr>
+                <tr>
+                    <td><code>Datetime</code></td>
+                    <td>Fecha y hora</td>
+                    <td><code>fields.Datetime('Fecha y Hora')</code></td>
+                </tr>
+                <tr>
+                    <td><code>Selection</code></td>
+                    <td>Lista desplegable</td>
+                    <td><code>fields.Selection([('a','Opción A'), ('b','Opción B')])</code></td>
+                </tr>
+            </table>
+
+            <h3>Parámetros comunes de campos</h3>
+            <table class="syntax-table">
+                <tr>
+                    <th>Parámetro</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>string</code></td>
+                    <td>Etiqueta del campo (primer parámetro)</td>
+                </tr>
+                <tr>
+                    <td><code>required=True</code></td>
+                    <td>Campo obligatorio</td>
+                </tr>
+                <tr>
+                    <td><code>default=valor</code></td>
+                    <td>Valor por defecto</td>
+                </tr>
+                <tr>
+                    <td><code>readonly=True</code></td>
+                    <td>Solo lectura</td>
+                </tr>
+                <tr>
+                    <td><code>help='texto'</code></td>
+                    <td>Tooltip de ayuda</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- CAMPOS RELACIONALES -->
+        <section id="campos-relacionales" class="summary-section">
+            <h2>🔗 Campos Relacionales</h2>
+            
+            <h3>Many2one (Muchos a Uno)</h3>
+            <p>Relación donde <strong>muchos registros</strong> de este modelo apuntan a <strong>un registro</strong> de otro modelo. Crea una clave foránea en la base de datos.</p>
+            
+            <div class="code-example">
+<pre><code><span class="comment"># En el modelo 'libro', muchos libros pueden tener el mismo autor</span>
+autor_id = fields.Many2one(
+    <span class="string">'res.partner'</span>,        <span class="comment"># Modelo relacionado</span>
+    string=<span class="string">'Autor'</span>,        <span class="comment"># Etiqueta</span>
+    required=<span class="keyword">True</span>,         <span class="comment"># Obligatorio</span>
+    ondelete=<span class="string">'cascade'</span>     <span class="comment"># Qué hacer si se borra el autor</span>
+)
+</code></pre>
+            </div>
+
+            <p><strong>Opciones de ondelete:</strong></p>
+            <ul>
+                <li><code>'cascade'</code> - Borra los registros relacionados</li>
+                <li><code>'set null'</code> - Pone el campo a NULL</li>
+                <li><code>'restrict'</code> - Impide borrar si hay registros relacionados</li>
+            </ul>
+
+            <h3>One2many (Uno a Muchos)</h3>
+            <p>Relación inversa de Many2one. <strong>Un registro</strong> tiene <strong>muchos registros</strong> relacionados. NO crea campo en la base de datos, es virtual.</p>
+            
+            <div class="code-example">
+<pre><code><span class="comment"># En el modelo 'autor', un autor tiene muchos libros</span>
+libro_ids = fields.One2many(
+    <span class="string">'biblioteca.libro'</span>,   <span class="comment"># Modelo relacionado</span>
+    <span class="string">'autor_id'</span>,            <span class="comment"># Campo Many2one en el otro modelo</span>
+    string=<span class="string">'Libros'</span>        <span class="comment"># Etiqueta</span>
+)
+</code></pre>
+            </div>
+            
+            <p><strong>⚠️ Importante:</strong> El segundo parámetro es el nombre del campo Many2one en el modelo relacionado.</p>
+
+            <h3>Many2many (Muchos a Muchos)</h3>
+            <p>Relación donde <strong>muchos registros</strong> pueden relacionarse con <strong>muchos registros</strong>. Crea una tabla intermedia.</p>
+            
+            <div class="code-example">
+<pre><code><span class="comment"># Un libro puede tener muchas categorías, una categoría muchos libros</span>
+categoria_ids = fields.Many2many(
+    <span class="string">'biblioteca.categoria'</span>,  <span class="comment"># Modelo relacionado</span>
+    string=<span class="string">'Categorías'</span>        <span class="comment"># Etiqueta</span>
+)
+
+<span class="comment"># Forma extendida (opcional, para controlar nombres de tabla)</span>
+categoria_ids = fields.Many2many(
+    <span class="string">'biblioteca.categoria'</span>,
+    <span class="string">'libro_categoria_rel'</span>,    <span class="comment"># Nombre tabla intermedia</span>
+    <span class="string">'libro_id'</span>,                <span class="comment"># Columna de este modelo</span>
+    <span class="string">'categoria_id'</span>,            <span class="comment"># Columna del otro modelo</span>
+    string=<span class="string">'Categorías'</span>
+)
+</code></pre>
+            </div>
+
+            <h3>Resumen Rápido</h3>
+            <table class="syntax-table">
+                <tr>
+                    <th>Tipo</th>
+                    <th>Sintaxis</th>
+                    <th>Ejemplo Real</th>
+                </tr>
+                <tr>
+                    <td><code>Many2one</code></td>
+                    <td><code>fields.Many2one('modelo', string='Label')</code></td>
+                    <td>Pedido → Cliente</td>
+                </tr>
+                <tr>
+                    <td><code>One2many</code></td>
+                    <td><code>fields.One2many('modelo', 'campo_m2o', string='Label')</code></td>
+                    <td>Cliente → Sus Pedidos</td>
+                </tr>
+                <tr>
+                    <td><code>Many2many</code></td>
+                    <td><code>fields.Many2many('modelo', string='Label')</code></td>
+                    <td>Producto ↔ Etiquetas</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- MÉTODOS COMPUTADOS -->
+        <section id="computados" class="summary-section">
+            <h2>⚙️ Métodos Computados</h2>
+            
+            <h3>Campo Computado Básico</h3>
+            <p>Un campo computado calcula su valor automáticamente basándose en otros campos. Usa el decorador <code>@api.depends</code>.</p>
+            
+            <div class="code-example">
+<pre><code><span class="keyword">from</span> odoo <span class="keyword">import</span> models, fields, api
+
+<span class="keyword">class</span> <span class="class-name">Pedido</span>(models.Model):
+    _name = <span class="string">'mi.pedido'</span>
+    
+    cantidad = fields.Integer(<span class="string">'Cantidad'</span>)
+    precio_unitario = fields.Float(<span class="string">'Precio Unitario'</span>)
+    
+    <span class="comment"># Campo computado</span>
+    total = fields.Float(
+        <span class="string">'Total'</span>,
+        compute=<span class="string">'_compute_total'</span>  <span class="comment"># Nombre del método</span>
+    )
+    
+    <span class="decorator">@api.depends</span>(<span class="string">'cantidad'</span>, <span class="string">'precio_unitario'</span>)
+    <span class="keyword">def</span> <span class="function">_compute_total</span>(self):
+        <span class="keyword">for</span> record <span class="keyword">in</span> self:
+            record.total = record.cantidad * record.precio_unitario
+</code></pre>
+            </div>
+
+            <h3>Campo Computado con Inverse (Editable)</h3>
+            <p>Para que un campo computado sea editable, añade el método <code>inverse</code>.</p>
+            
+            <div class="code-example">
+<pre><code>total = fields.Float(
+    <span class="string">'Total'</span>,
+    compute=<span class="string">'_compute_total'</span>,
+    inverse=<span class="string">'_inverse_total'</span>  <span class="comment"># Permite editar</span>
+)
+
+<span class="decorator">@api.depends</span>(<span class="string">'cantidad'</span>, <span class="string">'precio_unitario'</span>)
+<span class="keyword">def</span> <span class="function">_compute_total</span>(self):
+    <span class="keyword">for</span> record <span class="keyword">in</span> self:
+        record.total = record.cantidad * record.precio_unitario
+
+<span class="keyword">def</span> <span class="function">_inverse_total</span>(self):
+    <span class="keyword">for</span> record <span class="keyword">in</span> self:
+        <span class="keyword">if</span> record.cantidad:
+            record.precio_unitario = record.total / record.cantidad
+</code></pre>
+            </div>
+
+            <h3>Campo Computado Almacenado</h3>
+            <p>Por defecto los campos computados NO se guardan en la base de datos. Usa <code>store=True</code> para guardarlos.</p>
+            
+            <div class="code-example">
+<pre><code>total = fields.Float(
+    <span class="string">'Total'</span>,
+    compute=<span class="string">'_compute_total'</span>,
+    store=<span class="keyword">True</span>  <span class="comment"># Se guarda en la BD</span>
+)
+</code></pre>
+            </div>
+
+            <h3>Estructura del @api.depends</h3>
+            <table class="syntax-table">
+                <tr>
+                    <th>Situación</th>
+                    <th>Sintaxis</th>
+                </tr>
+                <tr>
+                    <td>Un campo</td>
+                    <td><code>@api.depends('campo')</code></td>
+                </tr>
+                <tr>
+                    <td>Varios campos</td>
+                    <td><code>@api.depends('campo1', 'campo2')</code></td>
+                </tr>
+                <tr>
+                    <td>Campo relacional</td>
+                    <td><code>@api.depends('partner_id.name')</code></td>
+                </tr>
+                <tr>
+                    <td>Campo One2many</td>
+                    <td><code>@api.depends('line_ids.subtotal')</code></td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- CONSTRAINTS -->
+        <section id="constraints" class="summary-section">
+            <h2>🚫 Constraints (Restricciones)</h2>
+            
+            <h3>Python Constraints (@api.constrains)</h3>
+            <p>Valida datos usando lógica Python. Se ejecuta cuando se guardan los campos indicados.</p>
+            
+            <div class="code-example">
+<pre><code><span class="keyword">from</span> odoo <span class="keyword">import</span> models, fields, api
+<span class="keyword">from</span> odoo.exceptions <span class="keyword">import</span> ValidationError
+
+<span class="keyword">class</span> <span class="class-name">Producto</span>(models.Model):
+    _name = <span class="string">'mi.producto'</span>
+    
+    precio = fields.Float(<span class="string">'Precio'</span>)
+    stock = fields.Integer(<span class="string">'Stock'</span>)
+    
+    <span class="decorator">@api.constrains</span>(<span class="string">'precio'</span>)
+    <span class="keyword">def</span> <span class="function">_check_precio</span>(self):
+        <span class="keyword">for</span> record <span class="keyword">in</span> self:
+            <span class="keyword">if</span> record.precio < <span class="number">0</span>:
+                <span class="keyword">raise</span> ValidationError(<span class="string">'El precio no puede ser negativo'</span>)
+    
+    <span class="decorator">@api.constrains</span>(<span class="string">'stock'</span>)
+    <span class="keyword">def</span> <span class="function">_check_stock</span>(self):
+        <span class="keyword">for</span> record <span class="keyword">in</span> self:
+            <span class="keyword">if</span> record.stock < <span class="number">0</span>:
+                <span class="keyword">raise</span> ValidationError(<span class="string">'El stock no puede ser negativo'</span>)
+</code></pre>
+            </div>
+
+            <h3>SQL Constraints (_sql_constraints)</h3>
+            <p>Restricciones a nivel de base de datos. Son más eficientes pero menos flexibles.</p>
+            
+            <div class="code-example">
+<pre><code><span class="keyword">class</span> <span class="class-name">Producto</span>(models.Model):
+    _name = <span class="string">'mi.producto'</span>
+    
+    codigo = fields.Char(<span class="string">'Código'</span>)
+    precio = fields.Float(<span class="string">'Precio'</span>)
+    
+    <span class="comment"># Lista de tuplas: (nombre, sql, mensaje_error)</span>
+    _sql_constraints = [
+        (<span class="string">'codigo_unique'</span>,
+         <span class="string">'UNIQUE(codigo)'</span>,
+         <span class="string">'El código debe ser único'</span>),
+        
+        (<span class="string">'precio_positivo'</span>,
+         <span class="string">'CHECK(precio >= 0)'</span>,
+         <span class="string">'El precio debe ser positivo'</span>),
+    ]
+</code></pre>
+            </div>
+
+            <h3>Tipos comunes de SQL Constraints</h3>
+            <table class="syntax-table">
+                <tr>
+                    <th>Tipo</th>
+                    <th>SQL</th>
+                    <th>Uso</th>
+                </tr>
+                <tr>
+                    <td>Único</td>
+                    <td><code>UNIQUE(campo)</code></td>
+                    <td>No repetir valores</td>
+                </tr>
+                <tr>
+                    <td>Check</td>
+                    <td><code>CHECK(campo > 0)</code></td>
+                    <td>Validar condición</td>
+                </tr>
+                <tr>
+                    <td>Único compuesto</td>
+                    <td><code>UNIQUE(campo1, campo2)</code></td>
+                    <td>Combinación única</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- VISTAS XML -->
+        <section id="vistas" class="summary-section">
+            <h2>🖼️ Vistas XML</h2>
+            
+            <h3>Vista Formulario (Form)</h3>
+            <p>Muestra un registro individual para ver/editar.</p>
+            
+            <div class="code-example">
+<pre><code><span class="xml-tag">&lt;record</span> <span class="xml-attr">id</span>=<span class="xml-value">"view_producto_form"</span> <span class="xml-attr">model</span>=<span class="xml-value">"ir.ui.view"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">&gt;</span>producto.form<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"model"</span><span class="xml-tag">&gt;</span>mi.producto<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"arch"</span> <span class="xml-attr">type</span>=<span class="xml-value">"xml"</span><span class="xml-tag">&gt;</span>
+        <span class="xml-tag">&lt;form</span> <span class="xml-attr">string</span>=<span class="xml-value">"Producto"</span><span class="xml-tag">&gt;</span>
+            <span class="xml-tag">&lt;sheet&gt;</span>
+                <span class="xml-tag">&lt;group&gt;</span>
+                    <span class="xml-tag">&lt;group</span> <span class="xml-attr">string</span>=<span class="xml-value">"Información"</span><span class="xml-tag">&gt;</span>
+                        <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">/&gt;</span>
+                        <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"codigo"</span><span class="xml-tag">/&gt;</span>
+                    <span class="xml-tag">&lt;/group&gt;</span>
+                    <span class="xml-tag">&lt;group</span> <span class="xml-attr">string</span>=<span class="xml-value">"Precios"</span><span class="xml-tag">&gt;</span>
+                        <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"precio"</span><span class="xml-tag">/&gt;</span>
+                        <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"stock"</span><span class="xml-tag">/&gt;</span>
+                    <span class="xml-tag">&lt;/group&gt;</span>
+                <span class="xml-tag">&lt;/group&gt;</span>
+            <span class="xml-tag">&lt;/sheet&gt;</span>
+        <span class="xml-tag">&lt;/form&gt;</span>
+    <span class="xml-tag">&lt;/field&gt;</span>
+<span class="xml-tag">&lt;/record&gt;</span>
+</code></pre>
+            </div>
+
+            <h3>Vista Tree/Lista</h3>
+            <p>Muestra varios registros en formato tabla.</p>
+            
+            <div class="code-example">
+<pre><code><span class="xml-tag">&lt;record</span> <span class="xml-attr">id</span>=<span class="xml-value">"view_producto_tree"</span> <span class="xml-attr">model</span>=<span class="xml-value">"ir.ui.view"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">&gt;</span>producto.tree<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"model"</span><span class="xml-tag">&gt;</span>mi.producto<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"arch"</span> <span class="xml-attr">type</span>=<span class="xml-value">"xml"</span><span class="xml-tag">&gt;</span>
+        <span class="xml-tag">&lt;tree</span> <span class="xml-attr">string</span>=<span class="xml-value">"Productos"</span><span class="xml-tag">&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">/&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"codigo"</span><span class="xml-tag">/&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"precio"</span><span class="xml-tag">/&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"stock"</span><span class="xml-tag">/&gt;</span>
+        <span class="xml-tag">&lt;/tree&gt;</span>
+    <span class="xml-tag">&lt;/field&gt;</span>
+<span class="xml-tag">&lt;/record&gt;</span>
+</code></pre>
+            </div>
+
+            <h3>Vista Kanban</h3>
+            <p>Muestra registros como tarjetas, ideal para flujos de trabajo.</p>
+            
+            <div class="code-example">
+<pre><code><span class="xml-tag">&lt;record</span> <span class="xml-attr">id</span>=<span class="xml-value">"view_tarea_kanban"</span> <span class="xml-attr">model</span>=<span class="xml-value">"ir.ui.view"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">&gt;</span>tarea.kanban<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"model"</span><span class="xml-tag">&gt;</span>mi.tarea<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"arch"</span> <span class="xml-attr">type</span>=<span class="xml-value">"xml"</span><span class="xml-tag">&gt;</span>
+        <span class="xml-tag">&lt;kanban</span> <span class="xml-attr">default_group_by</span>=<span class="xml-value">"estado"</span><span class="xml-tag">&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">/&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"estado"</span><span class="xml-tag">/&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"responsable_id"</span><span class="xml-tag">/&gt;</span>
+            <span class="xml-tag">&lt;templates&gt;</span>
+                <span class="xml-tag">&lt;t</span> <span class="xml-attr">t-name</span>=<span class="xml-value">"kanban-box"</span><span class="xml-tag">&gt;</span>
+                    <span class="xml-tag">&lt;div</span> <span class="xml-attr">class</span>=<span class="xml-value">"oe_kanban_global_click"</span><span class="xml-tag">&gt;</span>
+                        <span class="xml-tag">&lt;strong&gt;&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">/&gt;&lt;/strong&gt;</span>
+                        <span class="xml-tag">&lt;div&gt;</span>Responsable: <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"responsable_id"</span><span class="xml-tag">/&gt;&lt;/div&gt;</span>
+                    <span class="xml-tag">&lt;/div&gt;</span>
+                <span class="xml-tag">&lt;/t&gt;</span>
+            <span class="xml-tag">&lt;/templates&gt;</span>
+        <span class="xml-tag">&lt;/kanban&gt;</span>
+    <span class="xml-tag">&lt;/field&gt;</span>
+<span class="xml-tag">&lt;/record&gt;</span>
+</code></pre>
+            </div>
+
+            <h3>Vista Calendar</h3>
+            <p>Muestra registros en un calendario basándose en campos de fecha.</p>
+            
+            <div class="code-example">
+<pre><code><span class="xml-tag">&lt;record</span> <span class="xml-attr">id</span>=<span class="xml-value">"view_evento_calendar"</span> <span class="xml-attr">model</span>=<span class="xml-value">"ir.ui.view"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">&gt;</span>evento.calendar<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"model"</span><span class="xml-tag">&gt;</span>mi.evento<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"arch"</span> <span class="xml-attr">type</span>=<span class="xml-value">"xml"</span><span class="xml-tag">&gt;</span>
+        <span class="xml-tag">&lt;calendar</span> <span class="xml-attr">string</span>=<span class="xml-value">"Eventos"</span>
+                  <span class="xml-attr">date_start</span>=<span class="xml-value">"fecha_inicio"</span>
+                  <span class="xml-attr">date_stop</span>=<span class="xml-value">"fecha_fin"</span>
+                  <span class="xml-attr">color</span>=<span class="xml-value">"tipo_id"</span><span class="xml-tag">&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">/&gt;</span>
+            <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"responsable_id"</span><span class="xml-tag">/&gt;</span>
+        <span class="xml-tag">&lt;/calendar&gt;</span>
+    <span class="xml-tag">&lt;/field&gt;</span>
+<span class="xml-tag">&lt;/record&gt;</span>
+</code></pre>
+            </div>
+
+            <h3>Action (Acción de ventana)</h3>
+            <p>Conecta el menú con las vistas.</p>
+            
+            <div class="code-example">
+<pre><code><span class="xml-tag">&lt;record</span> <span class="xml-attr">id</span>=<span class="xml-value">"action_producto"</span> <span class="xml-attr">model</span>=<span class="xml-value">"ir.actions.act_window"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"name"</span><span class="xml-tag">&gt;</span>Productos<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"res_model"</span><span class="xml-tag">&gt;</span>mi.producto<span class="xml-tag">&lt;/field&gt;</span>
+    <span class="xml-tag">&lt;field</span> <span class="xml-attr">name</span>=<span class="xml-value">"view_mode"</span><span class="xml-tag">&gt;</span>tree,form,kanban<span class="xml-tag">&lt;/field&gt;</span>
+<span class="xml-tag">&lt;/record&gt;</span>
+</code></pre>
+            </div>
+        </section>
+
+        <!-- SEGURIDAD -->
+        <section id="seguridad" class="summary-section">
+            <h2>🔒 Seguridad</h2>
+            
+            <h3>Archivo ir.model.access.csv</h3>
+            <p>Define los permisos CRUD (Create, Read, Update, Delete) por grupo de usuarios.</p>
+            
+            <div class="code-example">
+<pre><code>id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_producto_user,producto.user,model_mi_producto,base.group_user,1,1,1,0
+access_producto_admin,producto.admin,model_mi_producto,base.group_system,1,1,1,1
+</code></pre>
+            </div>
+
+            <h3>Estructura del CSV</h3>
+            <table class="syntax-table">
+                <tr>
+                    <th>Columna</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo</th>
+                </tr>
+                <tr>
+                    <td><code>id</code></td>
+                    <td>Identificador único</td>
+                    <td><code>access_mi_modelo_user</code></td>
+                </tr>
+                <tr>
+                    <td><code>name</code></td>
+                    <td>Nombre descriptivo</td>
+                    <td><code>mi.modelo.user</code></td>
+                </tr>
+                <tr>
+                    <td><code>model_id:id</code></td>
+                    <td>Modelo (model_nombre_punto_a_guion_bajo)</td>
+                    <td><code>model_mi_modelo</code></td>
+                </tr>
+                <tr>
+                    <td><code>group_id:id</code></td>
+                    <td>Grupo de usuarios</td>
+                    <td><code>base.group_user</code></td>
+                </tr>
+                <tr>
+                    <td><code>perm_read</code></td>
+                    <td>Permiso lectura (1/0)</td>
+                    <td><code>1</code></td>
+                </tr>
+                <tr>
+                    <td><code>perm_write</code></td>
+                    <td>Permiso escritura (1/0)</td>
+                    <td><code>1</code></td>
+                </tr>
+                <tr>
+                    <td><code>perm_create</code></td>
+                    <td>Permiso crear (1/0)</td>
+                    <td><code>1</code></td>
+                </tr>
+                <tr>
+                    <td><code>perm_unlink</code></td>
+                    <td>Permiso borrar (1/0)</td>
+                    <td><code>0</code></td>
+                </tr>
+            </table>
+
+            <h3>Grupos comunes de Odoo</h3>
+            <ul>
+                <li><code>base.group_user</code> - Usuarios internos</li>
+                <li><code>base.group_system</code> - Administradores</li>
+                <li><code>base.group_public</code> - Usuarios públicos</li>
+            </ul>
+
+            <h3>⚠️ Importante</h3>
+            <p>El nombre del modelo en <code>model_id:id</code> se forma así:</p>
+            <ul>
+                <li><code>mi.producto</code> → <code>model_mi_producto</code></li>
+                <li><code>biblioteca.libro</code> → <code>model_biblioteca_libro</code></li>
+            </ul>
+        </section>
+
+        <!-- MANIFEST -->
+        <section id="manifest" class="summary-section">
+            <h2>📦 Archivo __manifest__.py</h2>
+            
+            <h3>Estructura básica</h3>
+            <p>El manifest define la metadata del módulo: nombre, dependencias, archivos a cargar, etc.</p>
+            
+            <div class="code-example">
+<pre><code>{
+    <span class="string">'name'</span>: <span class="string">'Mi Módulo'</span>,
+    <span class="string">'version'</span>: <span class="string">'1.0'</span>,
+    <span class="string">'summary'</span>: <span class="string">'Descripción corta del módulo'</span>,
+    <span class="string">'description'</span>: <span class="string">"""
+        Descripción larga del módulo.
+        Puede tener varias líneas.
+    """</span>,
+    <span class="string">'author'</span>: <span class="string">'Tu Nombre'</span>,
+    <span class="string">'category'</span>: <span class="string">'Uncategorized'</span>,
+    <span class="string">'depends'</span>: [<span class="string">'base'</span>],
+    <span class="string">'data'</span>: [
+        <span class="string">'security/ir.model.access.csv'</span>,
+        <span class="string">'views/producto_views.xml'</span>,
+        <span class="string">'views/menus.xml'</span>,
+    ],
+    <span class="string">'installable'</span>: <span class="keyword">True</span>,
+    <span class="string">'application'</span>: <span class="keyword">True</span>,
+    <span class="string">'auto_install'</span>: <span class="keyword">False</span>,
+}
+</code></pre>
+            </div>
+
+            <h3>Campos importantes</h3>
+            <table class="syntax-table">
+                <tr>
+                    <th>Campo</th>
+                    <th>Descripción</th>
+                    <th>Obligatorio</th>
+                </tr>
+                <tr>
+                    <td><code>name</code></td>
+                    <td>Nombre visible del módulo</td>
+                    <td>✅ Sí</td>
+                </tr>
+                <tr>
+                    <td><code>version</code></td>
+                    <td>Versión del módulo</td>
+                    <td>✅ Sí</td>
+                </tr>
+                <tr>
+                    <td><code>depends</code></td>
+                    <td>Lista de módulos de los que depende</td>
+                    <td>✅ Sí</td>
+                </tr>
+                <tr>
+                    <td><code>data</code></td>
+                    <td>Lista de archivos XML/CSV a cargar</td>
+                    <td>❌ No</td>
+                </tr>
+                <tr>
+                    <td><code>installable</code></td>
+                    <td>Si el módulo se puede instalar</td>
+                    <td>❌ No (default True)</td>
+                </tr>
+                <tr>
+                    <td><code>application</code></td>
+                    <td>Si aparece como aplicación principal</td>
+                    <td>❌ No</td>
+                </tr>
+            </table>
+
+            <h3>Orden de los archivos en data</h3>
+            <p><strong>⚠️ El orden importa:</strong> Los archivos se cargan en el orden indicado. Primero seguridad, luego vistas, luego menús.</p>
+            
+            <div class="code-example">
+<pre><code><span class="string">'data'</span>: [
+    <span class="string">'security/ir.model.access.csv'</span>,   <span class="comment"># 1º Seguridad</span>
+    <span class="string">'views/producto_views.xml'</span>,       <span class="comment"># 2º Vistas</span>
+    <span class="string">'views/menus.xml'</span>,                <span class="comment"># 3º Menús y acciones</span>
+    <span class="string">'data/datos_demo.xml'</span>,            <span class="comment"># 4º Datos iniciales</span>
+]
+</code></pre>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Repaso Odoo - Examen Práctico 2026</p>
+    </footer>
+</body>
+</html>

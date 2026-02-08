@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios - Repaso Odoo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🐍 Repaso Odoo</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="resumen.html">Resúmenes</a></li>
+            <li><a href="ejercicios.html" class="active">Ejercicios</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>💻 Ejercicios Prácticos</h1>
+            <p class="subtitle">Completa el código y comprueba tu respuesta</p>
+        </header>
+
+        <!-- Filtros -->
+        <div class="exercise-filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="relacional">Relacionales</button>
+            <button class="filter-btn" data-filter="computado">Computados</button>
+            <button class="filter-btn" data-filter="constraint">Constraints</button>
+            <button class="filter-btn" data-filter="vista-form">Vista Form</button>
+            <button class="filter-btn" data-filter="vista-kanban">Vista Kanban</button>
+            <button class="filter-btn" data-filter="vista-calendar">Vista Calendar</button>
+            <button class="filter-btn" data-filter="seguridad">Seguridad</button>
+            <button class="filter-btn" data-filter="manifest">Manifest</button>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill">0/20</div>
+        </div>
+
+        <!-- EJERCICIOS -->
+        <div id="exerciseContainer">
+
+            <!-- ========== CAMPOS RELACIONALES ========== -->
+            
+            <!-- Ejercicio 1 -->
+            <div class="exercise" data-category="relacional" data-id="1">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 1: Campo Many2one</span>
+                    <span class="exercise-tag">Relacional</span>
+                </div>
+                <p class="exercise-description">
+                    En un modelo de <strong>Pedido</strong>, necesitas crear un campo que relacione cada pedido con un cliente (modelo <code>res.partner</code>). El campo debe ser obligatorio.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields
+
+class Pedido(models.Model):
+    _name = 'mi.pedido'
+    _description = 'Pedido de cliente'
+    
+    name = fields.Char('Referencia', required=True)
+    fecha = fields.Date('Fecha')
+    
+    # TODO: Completa el campo cliente_id (Many2one a res.partner, obligatorio)</code>
+<div class="code-todo">    cliente_id = _____</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="Escribe el código completo del campo..."></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 2 -->
+            <div class="exercise" data-category="relacional" data-id="2">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 2: Campo One2many</span>
+                    <span class="exercise-tag">Relacional</span>
+                </div>
+                <p class="exercise-description">
+                    En un modelo de <strong>Autor</strong>, crea un campo que muestre todos los libros escritos por ese autor. El modelo de libros es <code>biblioteca.libro</code> y tiene un campo <code>autor_id</code> que referencia al autor.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields
+
+class Autor(models.Model):
+    _name = 'biblioteca.autor'
+    _description = 'Autor de libros'
+    
+    name = fields.Char('Nombre', required=True)
+    nacionalidad = fields.Char('Nacionalidad')
+    
+    # TODO: Completa el campo libro_ids (One2many a biblioteca.libro)</code>
+<div class="code-todo">    libro_ids = _____</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="Escribe el código completo del campo..."></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 3 -->
+            <div class="exercise" data-category="relacional" data-id="3">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 3: Campo Many2many</span>
+                    <span class="exercise-tag">Relacional</span>
+                </div>
+                <p class="exercise-description">
+                    En un modelo de <strong>Libro</strong>, necesitas un campo para asignar múltiples categorías. El modelo de categorías es <code>biblioteca.categoria</code>.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields
+
+class Libro(models.Model):
+    _name = 'biblioteca.libro'
+    _description = 'Libro de biblioteca'
+    
+    name = fields.Char('Título', required=True)
+    isbn = fields.Char('ISBN')
+    
+    # TODO: Completa el campo categoria_ids (Many2many a biblioteca.categoria)</code>
+<div class="code-todo">    categoria_ids = _____</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="Escribe el código completo del campo..."></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 4 -->
+            <div class="exercise" data-category="relacional" data-id="4">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 4: Many2one con ondelete</span>
+                    <span class="exercise-tag">Relacional</span>
+                </div>
+                <p class="exercise-description">
+                    En un modelo de <strong>Línea de Pedido</strong>, crea un campo que relacione con el pedido principal (<code>mi.pedido</code>). Si se borra el pedido, las líneas también deben borrarse.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields
+
+class LineaPedido(models.Model):
+    _name = 'mi.pedido.linea'
+    _description = 'Línea de pedido'
+    
+    producto = fields.Char('Producto')
+    cantidad = fields.Integer('Cantidad')
+    precio = fields.Float('Precio')
+    
+    # TODO: Completa pedido_id (Many2one a mi.pedido, con cascade)</code>
+<div class="code-todo">    pedido_id = _____</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="Escribe el código completo del campo..."></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== MÉTODOS COMPUTADOS ========== -->
+
+            <!-- Ejercicio 5 -->
+            <div class="exercise" data-category="computado" data-id="5">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 5: Campo computado simple</span>
+                    <span class="exercise-tag">Computado</span>
+                </div>
+                <p class="exercise-description">
+                    Crea un campo <code>total</code> que calcule automáticamente cantidad × precio_unitario.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields, api
+
+class LineaPedido(models.Model):
+    _name = 'mi.pedido.linea'
+    
+    cantidad = fields.Integer('Cantidad')
+    precio_unitario = fields.Float('Precio Unitario')
+    total = fields.Float('Total', compute='_compute_total')
+    
+    # TODO: Completa el método _compute_total</code>
+<div class="code-todo">    @api.depends(_____)
+    def _compute_total(self):
+        for record in self:
+            record.total = _____</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta (solo las líneas que faltan):</label>
+                    <textarea class="answer-input" placeholder="@api.depends('...')&#10;    ...&#10;        record.total = ..."></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 6 -->
+            <div class="exercise" data-category="computado" data-id="6">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 6: Computado con relación</span>
+                    <span class="exercise-tag">Computado</span>
+                </div>
+                <p class="exercise-description">
+                    En un pedido con líneas, calcula el <code>total_pedido</code> sumando los totales de todas las líneas (<code>linea_ids.total</code>).
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields, api
+
+class Pedido(models.Model):
+    _name = 'mi.pedido'
+    
+    linea_ids = fields.One2many('mi.pedido.linea', 'pedido_id')
+    total_pedido = fields.Float('Total Pedido', compute='_compute_total_pedido')
+    
+    # TODO: Completa el método</code>
+<div class="code-todo">    @api.depends(_____)
+    def _compute_total_pedido(self):
+        for record in self:
+            record.total_pedido = _____</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="@api.depends('...')&#10;    ...&#10;        record.total_pedido = ..."></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 7 -->
+            <div class="exercise" data-category="computado" data-id="7">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 7: Computado almacenado</span>
+                    <span class="exercise-tag">Computado</span>
+                </div>
+                <p class="exercise-description">
+                    Crea un campo <code>nombre_completo</code> que concatene nombre y apellido, y que se guarde en la base de datos.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields, api
+
+class Empleado(models.Model):
+    _name = 'mi.empleado'
+    
+    nombre = fields.Char('Nombre')
+    apellido = fields.Char('Apellido')
+    
+    # TODO: Completa el campo y método</code>
+<div class="code-todo">    nombre_completo = fields.Char('Nombre Completo', compute='_compute_nombre_completo', _____)
+    
+    @api.depends(_____)
+    def _compute_nombre_completo(self):
+        for record in self:
+            record.nombre_completo = _____</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="store=True/False&#10;@api.depends('...')&#10;..."></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== CONSTRAINTS ========== -->
+
+            <!-- Ejercicio 8 -->
+            <div class="exercise" data-category="constraint" data-id="8">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 8: Python Constraint</span>
+                    <span class="exercise-tag">Constraint</span>
+                </div>
+                <p class="exercise-description">
+                    Crea una validación que impida que el precio sea negativo. Debe lanzar un <code>ValidationError</code>.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields, api
+from odoo.exceptions import ValidationError
+
+class Producto(models.Model):
+    _name = 'mi.producto'
+    
+    name = fields.Char('Nombre')
+    precio = fields.Float('Precio')
+    
+    # TODO: Completa el constraint</code>
+<div class="code-todo">    @api.constrains(_____)
+    def _check_precio(self):
+        for record in self:
+            if _____:
+                raise ValidationError(_____)</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="@api.constrains('...')&#10;    ...&#10;        if ...:&#10;            raise ValidationError('...')"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 9 -->
+            <div class="exercise" data-category="constraint" data-id="9">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 9: SQL Constraint único</span>
+                    <span class="exercise-tag">Constraint</span>
+                </div>
+                <p class="exercise-description">
+                    Añade una restricción SQL para que el campo <code>codigo</code> sea único.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields
+
+class Producto(models.Model):
+    _name = 'mi.producto'
+    
+    name = fields.Char('Nombre')
+    codigo = fields.Char('Código')
+    
+    # TODO: Completa el _sql_constraints</code>
+<div class="code-todo">    _sql_constraints = [
+        (_____,
+         _____,
+         _____)
+    ]</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="('nombre_constraint', 'SQL...', 'mensaje error')"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 10 -->
+            <div class="exercise" data-category="constraint" data-id="10">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 10: SQL Constraint CHECK</span>
+                    <span class="exercise-tag">Constraint</span>
+                </div>
+                <p class="exercise-description">
+                    Añade una restricción SQL para que el <code>stock</code> no pueda ser negativo.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">from odoo import models, fields
+
+class Producto(models.Model):
+    _name = 'mi.producto'
+    
+    name = fields.Char('Nombre')
+    stock = fields.Integer('Stock')
+    
+    # TODO: Completa el _sql_constraints</code>
+<div class="code-todo">    _sql_constraints = [
+        (_____, _____, _____)
+    ]</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="('nombre', 'CHECK(...)', 'mensaje')"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== VISTA FORM ========== -->
+
+            <!-- Ejercicio 11 -->
+            <div class="exercise" data-category="vista-form" data-id="11">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 11: Vista Form básica</span>
+                    <span class="exercise-tag">Vista Form</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la vista formulario para el modelo <code>mi.producto</code> con los campos name, codigo y precio.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">&lt;record id="view_producto_form" model="ir.ui.view"&gt;
+    &lt;field name="name"&gt;producto.form&lt;/field&gt;
+    &lt;field name="model"&gt;mi.producto&lt;/field&gt;
+    &lt;field name="arch" type="xml"&gt;
+        &lt;form string="Producto"&gt;
+            &lt;sheet&gt;
+                &lt;group&gt;</code>
+<div class="code-todo">                    &lt;!-- TODO: Añade los campos name, codigo y precio --&gt;
+                    _____
+                    _____
+                    _____</div>
+<code class="code-context">                &lt;/group&gt;
+            &lt;/sheet&gt;
+        &lt;/form&gt;
+    &lt;/field&gt;
+&lt;/record&gt;</code>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta (las 3 líneas de campos):</label>
+                    <textarea class="answer-input" placeholder="&lt;field name=&quot;...&quot;/&gt;&#10;&lt;field name=&quot;...&quot;/&gt;&#10;&lt;field name=&quot;...&quot;/&gt;"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 12 -->
+            <div class="exercise" data-category="vista-form" data-id="12">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 12: Vista Form con grupos</span>
+                    <span class="exercise-tag">Vista Form</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la vista formulario organizando los campos en dos grupos: uno con título "Información" (name, codigo) y otro con título "Datos" (precio, stock).
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">&lt;form string="Producto"&gt;
+    &lt;sheet&gt;
+        &lt;group&gt;</code>
+<div class="code-todo">            &lt;!-- TODO: Grupo "Información" con name y codigo --&gt;
+            _____
+
+            &lt;!-- TODO: Grupo "Datos" con precio y stock --&gt;
+            _____</div>
+<code class="code-context">        &lt;/group&gt;
+    &lt;/sheet&gt;
+&lt;/form&gt;</code>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="&lt;group string=&quot;...&quot;&gt;...&lt;/group&gt;&#10;&lt;group string=&quot;...&quot;&gt;...&lt;/group&gt;"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 13 -->
+            <div class="exercise" data-category="vista-form" data-id="13">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 13: Vista Tree</span>
+                    <span class="exercise-tag">Vista Form</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la vista tree (lista) para mostrar los productos con los campos name, codigo, precio y stock.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">&lt;record id="view_producto_tree" model="ir.ui.view"&gt;
+    &lt;field name="name"&gt;producto.tree&lt;/field&gt;
+    &lt;field name="model"&gt;mi.producto&lt;/field&gt;
+    &lt;field name="arch" type="xml"&gt;</code>
+<div class="code-todo">        &lt;!-- TODO: Completa el tree con los 4 campos --&gt;
+        &lt;tree string="Productos"&gt;
+            _____
+        &lt;/tree&gt;</div>
+<code class="code-context">    &lt;/field&gt;
+&lt;/record&gt;</code>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta (los campos dentro del tree):</label>
+                    <textarea class="answer-input" placeholder="&lt;field name=&quot;name&quot;/&gt;&#10;..."></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== VISTA KANBAN ========== -->
+
+            <!-- Ejercicio 14 -->
+            <div class="exercise" data-category="vista-kanban" data-id="14">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 14: Vista Kanban básica</span>
+                    <span class="exercise-tag">Vista Kanban</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la vista kanban para tareas. Debe mostrar el nombre de la tarea en negrita y el responsable debajo.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">&lt;kanban&gt;
+    &lt;field name="name"/&gt;
+    &lt;field name="responsable_id"/&gt;
+    &lt;templates&gt;
+        &lt;t t-name="kanban-box"&gt;
+            &lt;div class="oe_kanban_global_click"&gt;</code>
+<div class="code-todo">                &lt;!-- TODO: Nombre en negrita y responsable --&gt;
+                _____
+                _____</div>
+<code class="code-context">            &lt;/div&gt;
+        &lt;/t&gt;
+    &lt;/templates&gt;
+&lt;/kanban&gt;</code>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="&lt;strong&gt;...&lt;/strong&gt;&#10;&lt;div&gt;...&lt;/div&gt;"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 15 -->
+            <div class="exercise" data-category="vista-kanban" data-id="15">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 15: Kanban con agrupación</span>
+                    <span class="exercise-tag">Vista Kanban</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la etiqueta kanban para que agrupe las tarjetas por el campo <code>estado</code> por defecto.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">&lt;record id="view_tarea_kanban" model="ir.ui.view"&gt;
+    &lt;field name="name"&gt;tarea.kanban&lt;/field&gt;
+    &lt;field name="model"&gt;mi.tarea&lt;/field&gt;
+    &lt;field name="arch" type="xml"&gt;</code>
+<div class="code-todo">        &lt;!-- TODO: Añade el atributo para agrupar por estado --&gt;
+        &lt;kanban _____&gt;</div>
+<code class="code-context">            &lt;field name="name"/&gt;
+            &lt;field name="estado"/&gt;
+            ...
+        &lt;/kanban&gt;
+    &lt;/field&gt;
+&lt;/record&gt;</code>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta (solo el atributo):</label>
+                    <textarea class="answer-input" placeholder='default_group_by="..."'></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== VISTA CALENDAR ========== -->
+
+            <!-- Ejercicio 16 -->
+            <div class="exercise" data-category="vista-calendar" data-id="16">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 16: Vista Calendar</span>
+                    <span class="exercise-tag">Vista Calendar</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la vista calendar para eventos. El campo de fecha inicio es <code>fecha_inicio</code> y el de fin es <code>fecha_fin</code>.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">&lt;record id="view_evento_calendar" model="ir.ui.view"&gt;
+    &lt;field name="name"&gt;evento.calendar&lt;/field&gt;
+    &lt;field name="model"&gt;mi.evento&lt;/field&gt;
+    &lt;field name="arch" type="xml"&gt;</code>
+<div class="code-todo">        &lt;!-- TODO: Completa los atributos del calendar --&gt;
+        &lt;calendar string="Eventos" _____ _____&gt;
+            &lt;field name="name"/&gt;
+        &lt;/calendar&gt;</div>
+<code class="code-context">    &lt;/field&gt;
+&lt;/record&gt;</code>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta (los dos atributos):</label>
+                    <textarea class="answer-input" placeholder='date_start="..." date_stop="..."'></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 17 -->
+            <div class="exercise" data-category="vista-calendar" data-id="17">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 17: Calendar con color</span>
+                    <span class="exercise-tag">Vista Calendar</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la vista calendar para que los eventos se coloreen según el campo <code>tipo_id</code>.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">&lt;record id="view_evento_calendar" model="ir.ui.view"&gt;
+    &lt;field name="name"&gt;evento.calendar&lt;/field&gt;
+    &lt;field name="model"&gt;mi.evento&lt;/field&gt;
+    &lt;field name="arch" type="xml"&gt;</code>
+<div class="code-todo">        &lt;!-- TODO: Añade el atributo color --&gt;
+        &lt;calendar string="Eventos" date_start="fecha" _____&gt;
+            &lt;field name="name"/&gt;
+        &lt;/calendar&gt;</div>
+<code class="code-context">    &lt;/field&gt;
+&lt;/record&gt;</code>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta (solo el atributo color):</label>
+                    <textarea class="answer-input" placeholder='color="..."'></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SEGURIDAD ========== -->
+
+            <!-- Ejercicio 18 -->
+            <div class="exercise" data-category="seguridad" data-id="18">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 18: Permisos CSV</span>
+                    <span class="exercise-tag">Seguridad</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la línea del archivo <code>ir.model.access.csv</code> para dar permisos de lectura, escritura y creación (pero NO borrado) al grupo <code>base.group_user</code> sobre el modelo <code>mi.producto</code>.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink</code>
+<div class="code-todo">_____ (completa toda la línea)</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta (la línea completa):</label>
+                    <textarea class="answer-input" placeholder="access_xxx,xxx.xxx,model_xxx,base.xxx,1,1,1,0"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 19 -->
+            <div class="exercise" data-category="seguridad" data-id="19">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 19: Permisos completos</span>
+                    <span class="exercise-tag">Seguridad</span>
+                </div>
+                <p class="exercise-description">
+                    Completa la línea para dar permisos COMPLETOS (lectura, escritura, creación y borrado) al grupo de administradores (<code>base.group_system</code>) sobre el modelo <code>biblioteca.libro</code>.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink</code>
+<div class="code-todo">_____ (completa toda la línea)</div>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="access_xxx,xxx.xxx,model_xxx,base.xxx,1,1,1,1"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== MANIFEST ========== -->
+
+            <!-- Ejercicio 20 -->
+            <div class="exercise" data-category="manifest" data-id="20">
+                <div class="exercise-header">
+                    <span class="exercise-title">Ejercicio 20: Manifest completo</span>
+                    <span class="exercise-tag">Manifest</span>
+                </div>
+                <p class="exercise-description">
+                    Completa el manifest para un módulo llamado "Mi Biblioteca" que depende del módulo base y carga los archivos de seguridad y vistas.
+                </p>
+                <div class="code-block">
+<pre><code class="code-context">{</code>
+<div class="code-todo">    'name': _____,
+    'version': '1.0',
+    'depends': _____,
+    'data': [
+        _____,
+        _____,
+    ],</div>
+<code class="code-context">    'installable': True,
+    'application': True,
+}</code>
+</pre>
+                </div>
+                <div class="answer-area">
+                    <label>Tu respuesta:</label>
+                    <textarea class="answer-input" placeholder="'name': '...',&#10;'depends': [...],&#10;'data': ['...', '...'],"></textarea>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn btn-primary check-btn">Comprobar</button>
+                    <button class="btn btn-secondary show-btn">Ver Solución</button>
+                </div>
+                <div class="result-area">
+                    <div class="result-header"></div>
+                    <div class="result-message"></div>
+                    <div class="solution-code">
+                        <pre></pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Estadísticas -->
+        <section class="stats-section">
+            <h2>📊 Tu Progreso</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="correctCount">0</span>
+                    <span class="stat-label">Correctos</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="incorrectCount">0</span>
+                    <span class="stat-label">Incorrectos</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="pendingCount">20</span>
+                    <span class="stat-label">Pendientes</span>
+                </div>
+            </div>
+            <button class="btn btn-secondary" id="resetBtn">🔄 Reiniciar Todo</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Repaso Odoo - Examen Práctico 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
